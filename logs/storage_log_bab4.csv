@@ -1,0 +1,2 @@
+Tahap,Sumber,Target,Baris,Kolom,Ukuran_MB,Durasi_Tulis_Detik
+Ekstraksi ke Parquet,/content/drive/MyDrive/BigData_UAS/data/filtered/Reviews_filtered.csv,/content/drive/MyDrive/BigData_UAS/data/parquet/Reviews_filtered.parquet,568454,8,158.78,4.168
