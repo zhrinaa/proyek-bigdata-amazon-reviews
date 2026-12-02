@@ -1,1 +1,50 @@
-
+[
+  {
+    "name": "ProductId",
+    "arrow_type": "string",
+    "nullable": true,
+    "description": "Kode identitas unik produk Amazon (ASIN)"
+  },
+  {
+    "name": "UserId",
+    "arrow_type": "string",
+    "nullable": true,
+    "description": "Kode identitas unik pengguna pemberi ulasan"
+  },
+  {
+    "name": "HelpfulnessNumerator",
+    "arrow_type": "int64",
+    "nullable": true,
+    "description": "Jumlah pengguna yang menilai ulasan membantu"
+  },
+  {
+    "name": "HelpfulnessDenominator",
+    "arrow_type": "int64",
+    "nullable": true,
+    "description": "Total pengguna yang memberikan penilaian ulasan"
+  },
+  {
+    "name": "Score",
+    "arrow_type": "int64",
+    "nullable": true,
+    "description": "Rating kepuasan produk (skala 1 hingga 5)"
+  },
+  {
+    "name": "Time",
+    "arrow_type": "int64",
+    "nullable": true,
+    "description": "Waktu pengiriman ulasan (Unix timestamp detik)"
+  },
+  {
+    "name": "Summary",
+    "arrow_type": "string",
+    "nullable": true,
+    "description": "Ringkasan singkat atau judul ulasan"
+  },
+  {
+    "name": "Text",
+    "arrow_type": "string",
+    "nullable": true,
+    "description": "Isi lengkap teks ulasan produk"
+  }
+]
