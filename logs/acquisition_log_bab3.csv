@@ -1,0 +1,5 @@
+No	Langkah	Perintah atau Skrip	Hasil
+1	Inisialisasi direktori	drive.mount('/content/drive'); os.makedirs(RAW_DIR, FILTERED_DIR, LOG_DIR)	Direktori siap di /content/drive/MyDrive/BigData_UAS
+2	Akuisisi dataset Kaggle	kagglehub.dataset_download("snap/amazon-fine-food-reviews")	Berkas Reviews.csv berhasil diunduh dalam 5.45 detik
+3	Verifikasi & penguncian data mentah	sha256(RAW_CSV); os.chmod(RAW_CSV, 0o444)	Ukuran 286.97 MB; SHA-256: a88348c20ed3f85d...; status read-only aktif
+4	Penyaringan awal kolom	df_raw.drop(columns=['Id', 'ProfileName'])	Kolom berkurang dari 10 menjadi 8; baris tetap 568,454
