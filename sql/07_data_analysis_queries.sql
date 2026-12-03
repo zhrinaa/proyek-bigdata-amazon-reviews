@@ -19,7 +19,7 @@ SELECT
   review_year,
   SUM(total_reviews) AS total_ulasan,
   SUM(active_products) AS akumulasi_produk_bulanan,
-  ROUND(AVG(avg_score), 3) AS rata_rata_skor
+  ROUND(SUM(avg_score * total_reviews) / SUM(total_reviews), 3) AS rata_rata_skor
 FROM `projekuasbigdata.amazon_reviews.agg_monthly_trends`
 GROUP BY review_year
 ORDER BY review_year ASC;
