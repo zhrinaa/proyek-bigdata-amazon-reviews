@@ -45,3 +45,45 @@ Repository ini memuat seluruh dokumentasi, skrip pemrosesan data, dan *query* an
 - **Aturan Validasi & Cleaning:** Pemeriksaan 5 dimensi kualitas data (kelengkapan, keunikan, validitas, konsistensi, dan ketepatan waktu), mencakup imputasi 54 nilai `Summary` kosong menjadi `'No Summary'`, penghapusan **1.205 baris duplikat** kombinasi `(ProductId, UserId, Time, Text)`, serta penghapusan **2 baris anomali** rasio *helpfulness* (`HelpfulnessNumerator > HelpfulnessDenominator`).
 - **Hasil Bersih:** Dataset menyusut dari **568.454 baris** menjadi **567.247 baris bersih** (99,79% data dipertahankan) dan dimuat ke Google BigQuery (`projekuasbigdata.amazon_reviews.reviews_clean`, ukuran 282,08 MB) serta `Reviews_clean.parquet` (158,49 MB).
 - **Artefak & Log:** `logs/cleaning_log_bab5.csv`
+
+# Arsitektur & Struktur Tabel BigQuery
+
+Seluruh proses *extract, load, transform* (ELT) dan pemodelan analitik dijalankan secara penuh di lingkungan Google BigQuery:
+
+| Nama Tabel | Peran & Tahap | Jumlah Baris | Kolom | Konfigurasi Optimasi |
+| :--- | :--- | :---: | :---: | :--- |
+| `reviews_filtered` | Data mentah hasil pemuatan awal | 568.454 | 10 | Tabel dasar (*raw staging*) |
+| `reviews_clean` | Data bersih hasil deduplikasi & validasi kualitas | 567.247 | 10 | Tanpa partisi & tanpa *clustering* |
+| `dim_calendar` | Tabel dimensi kalender harian (1999–2013) | 5.479 | 9 | Tabel referensi waktu (*lookup*) |
+| `reviews_analytics` | Tabel fakta analitik utama (Tahap 6) | 567.247 | 23 | **Partition:** `RANGE_BUCKET(review_year, 1999..2014, 1)`<br>**Cluster:** `ProductId`, `sentiment_category` |
+| `agg_monthly_trends` | Tabel pra-agregasi tren bulanan & sentimen | 356 | 13 | Terurut berdasarkan `year_month` |
+| `agg_product_summary` | Tabel pra-agregasi metrik performa per produk | 74.258 | 13 | Agregasi per entitas `ProductId` |
+
+---
+
+# Tahap 6: Transformasi Analitik & Optimasi Query
+
+# 1. Rekayasa Fitur (*Feature Engineering*) & Integrasi Data
+Tabel `reviews_clean` (567.247 baris) digabungkan (`LEFT JOIN`) dengan `dim_calendar` (5.479 baris) menggunakan kunci tanggal hasil konversi *Unix timestamp* (`DATE(TIMESTAMP_SECONDS(Time)) = review_date`) untuk membentuk **`reviews_analytics`**:
+* **Atribut Temporal:** `review_date`, `review_year`, `review_quarter`, `quarter_label`, `review_month`, `month_name`, `year_month`, `day_of_week`, dan `day_type` (`Hari Kerja (Weekday)` / `Akhir Pekan (Weekend)`).
+* **Klasifikasi Sentimen (`sentiment_category`):** `Positif` ($\text{Score} \ge 4$), `Netral` ($\text{Score} = 3$), dan `Negatif` ($\text{Score} \le 2$).
+* **Metrik Kegunaan (`helpfulness_ratio` & `vote_status`):** Rasio `SAFE_DIVIDE(HelpfulnessNumerator, HelpfulnessDenominator)` serta status penilaian (`Dinilai Pengguna` / `Belum Dinilai`).
+* **Metrik Panjang Ulasan (`text_char_length`, `text_word_count`, `review_length_category`):** Klasifikasi panjang ulasan menjadi `Pendek (<30 kata)`, `Sedang (30-100 kata)`, dan `Panjang (>100 kata)`.
+
+# 2. Evaluasi Efisiensi Pemindaian (*Query Benchmarking*)
+Pengujian dijalankan dengan menonaktifkan *cached results* pada BigQuery untuk menghitung volume ulasan dan rata-rata skor tahun **2012** (`198.505` ulasan, rata-rata skor `4,118`):
+
+| Skenario Uji | Tabel Target | Strategi Optimasi | Data Dipindai (*Bytes Processed*) | Efisiensi |
+| :--- | :--- | :--- | :---: | :---: |
+| **Uji A (Baseline)** | `reviews_clean` | Tanpa partisi (*full scan* + fungsi ekstraksi tahun) | **8,66 MB** | — |
+| **Uji B (Teroptimasi)** | `reviews_analytics` | *Integer Range Partitioning* (`WHERE review_year = 2012`) | **3,03 MB** | **Hemat 65,01%** (5,63 MB) |
+
+---
+
+# Struktur Repositori
+
+```text
+proyek-bigdata-amazon-reviews/
+├── sql/
+│   └── 06_analytic_transformation_and_optimization.sql   # Skrip DDL/DML Tahap 6 & benchmarking BigQuery
+└── README.md                                             # Dokumentasi arsitektur proyek & hasil eksperimen
