@@ -84,7 +84,7 @@ Pengujian dijalankan dengan menonaktifkan *cached results* pada BigQuery untuk m
 
 ---
 
-## Tahap 7: Analisis Data di BigQuery (A1–A8)
+# Tahap 7: Analisis Data di BigQuery (A1–A8)
 
 Tahap analisis dilakukan langsung pada lapisan analitik di **Google BigQuery** (`projekuasbigdata.amazon_food_reviews`) menggunakan tabel utama `reviews_analytics` dan tabel agregasi `agg_product_summary` untuk menjawab delapan pertanyaan bisnis utama.
 
@@ -103,14 +103,14 @@ Tahap analisis dilakukan langsung pada lapisan analitik di **Google BigQuery** (
 
 ---
 
-## Tahap 8: Visualisasi Data dan Dashboard Interaktif
+# Tahap 8: Visualisasi Data dan Dashboard Interaktif
 
 Dashboard dibangun menggunakan **Google Looker Studio/Data Studio** yang terhubung langsung ke tabel analitik di **Google BigQuery** (`projekuasbigdata.amazon_food_reviews`).
 
 - **Tautan Dashboard:** [Dashboard Analisis Sentimen Amazon Fine Food Reviews (1999–2012)]( https://datastudio.google.com/reporting/4aac3ae3-3553-43d9-8248-47dab02bf81e)
 - **Detail Visualisasi:** [`docs/tahap-8-visualisasi-dashboard.md`](docs/tahap-8-visualisasi-dashboard.md)
 
-### Daftar Visualisasi (V1–V8)
+# Daftar Visualisasi (V1–V8)
 
 | Kode | Judul Visualisasi | Sumber Tabel | Jenis Grafik |
 | :--- | :--- | :--- | :--- |
@@ -123,10 +123,33 @@ Dashboard dibangun menggunakan **Google Looker Studio/Data Studio** yang terhubu
 | V7 | Distribusi Volume Ulasan per Kuartal | `reviews_analytics` | Column Chart |
 | V8 | Sebaran Volume Ulasan per Hari | `reviews_analytics` | Column Chart |
 
-### Filter Interaktif
+# Filter Interaktif
 - **Kategori Sentimen (`sentiment_category`):** Menyaring grafik berdasarkan kelas ulasan Positif, Negatif, atau Netral.
 - **Jenis Hari (`day_type`):** Membandingkan pola ulasan antara hari kerja (*Weekday*) dan akhir pekan (*Weekend*).
 - **Cross-Filtering:** Elemen pada grafik dapat diklik langsung untuk menyaring komponen visualisasi lainnya secara dinamis.
+
+---
+
+# Tahap 9: Pemanfaatan Hasil & Rekomendasi
+
+# Ringkasan Insight Utama (Berbasis Bukti)
+1. **Dominasi Sentimen Positif & Stabilitas Skor:** Dari **567.247** ulasan bersih (`N = 567.247`), **78,09%** (**442.966**) bersentimen Positif, **14,41%** (**81.723**) Negatif, dan **7,50%** (**42.558**) Netral (`A1/V1`). Volume ulasan melonjak hingga **198.505** ulasan pada 2012, namun rata-rata skor tahunan tetap stabil di kisaran **4,12–4,38** (`A2/V2`).
+2. **Konsentrasi Varian Produk:** Dari **74.258** produk unik, `B007JFMH8M` menempati peringkat teratas (**913** ulasan), disusul empat varian produk dengan volume identik (**630** ulasan) akibat penggabungan katalog induk (*parent product*) (`A3/V3`).
+3. **Paradoks Panjang Ulasan vs Kebermanfaatan:** Ulasan kategori **Panjang (>100 kata)** memiliki rata-rata skor terendah (**4,021**; keluhan negatif **16,47%**) dibanding ulasan Pendek (**4,373**), tetapi meraih `helpfulness_ratio` tertinggi sebesar **0,4961** (`A5/V5`).
+4. **Interaksi Tinggi pada Ulasan Negatif:** Pada **297.604** ulasan yang dinilai pengguna, ulasan Negatif menarik rata-rata total suara terbanyak (**5,84 suara/ulasan**) dibanding Positif (**3,79 suara**), meski rasio persetujuannya lebih rendah (**0,5482** vs **0,8571**) (`A6/V6`).
+5. **Pola Aktivitas Hari Kerja:** Sebanyak **74,61%** (**423.250**) ulasan dipublikasikan pada **Hari Kerja (*Weekday*)** dengan puncak pada hari **Kamis** (~**88.000** ulasan) dan terendah **Sabtu** (~**71.000** ulasan) (`A4, A8 / V4, V8`).
+
+# Rekomendasi Tindakan
+- **Tim Quality Assurance & Vendor:** Melakukan pemantauan berkala terhadap produk dengan proporsi ulasan negatif tinggi serta memprioritaskan evaluasi ulasan panjang (>100 kata) dengan skor 1–2 untuk mengidentifikasi permasalahan terkait kemasan, kesegaran, dan kesesuaian produk.
+- **Tim Marketing & Customer Support:** Mengoptimalkan jadwal promosi produk dan alokasi staf untuk menangani keluhan pelanggan, khususnya pada hari Selasa hingga Kamis, sesuai dengan pola aktivitas ulasan pelanggan.**.
+- **Tim Business Intelligence:** Memanfaatkan filter sentiment_category = Negatif pada dashboard Looker Studio untuk pemantauan rutin serta memprioritaskan tindak lanjut terhadap ulasan negatif dengan jumlah penilai (HelpfulnessDenominator) yang tinggi.
+
+# Keterbatasan & Pengembangan
+- Penelitian ini memiliki keterbatasan pada cakupan data historis (1999–2012), tidak tersedianya metadata kategori produk dan status pembelian terverifikasi, serta ketidakseimbangan sentimen yang didominasi kelas positif (78,1%). Selain itu, terdapat keterbatasan kuota pada Google BigQuery Sandbox dan integrasi tabel pada Looker Studio.
+- Pengembangan selanjutnya dapat dilakukan dengan menambahkan metadata produk, menerapkan metode NLP seperti topic modeling atau Transformer, serta mengembangkan analisis sentimen berbasis aspek, seperti rasa, kemasan, dan pengiriman produk.
+
+# Refleksi Etika & Tata Kelola Data
+- Aspek etika dan keamanan diterapkan dengan menjaga privasi pengguna melalui anonimisasi data, mempertimbangkan potensi bias dalam distribusi ulasan, serta membatasi akses BigQuery dan dashboard Looker Studio. Selain itu, repositori GitHub hanya memuat kode dan dokumentasi tanpa menyertakan data mentah secara terbuka.
 
 ```text
 proyek-bigdata-amazon-reviews/
