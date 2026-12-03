@@ -82,6 +82,52 @@ Pengujian dijalankan dengan menonaktifkan *cached results* pada BigQuery untuk m
 
 ## Struktur Repositori
 
+---
+
+## Tahap 7: Analisis Data di BigQuery (A1–A8)
+
+Tahap analisis dilakukan langsung pada lapisan analitik di **Google BigQuery** (`projekuasbigdata.amazon_food_reviews`) menggunakan tabel utama `reviews_analytics` dan tabel agregasi `agg_product_summary` untuk menjawab delapan pertanyaan bisnis utama.
+
+- **Kueri SQL Analisis:** Tersimpan pada folder [`sql/`](sql/)
+
+| Kode | Fokus Analisis | Tabel Sumber | Metrik Utama |
+| :--- | :--- | :--- | :--- |
+| A1 | Distribusi kategori sentimen (Positif, Negatif, Netral) | `reviews_analytics` | Jumlah ulasan & persentase proporsi |
+| A2 | Tren tahunan volume ulasan dan rata-rata skor (1999–2012) | `reviews_analytics` | Total ulasan & rata-rata `Score` per tahun |
+| A3 | Pemeringkatan 10 produk dengan volume ulasan terbanyak | `agg_product_summary` | Total ulasan & rata-rata skor per `ProductId` |
+| A4 | Perbandingan aktivitas dan sentimen Weekday vs Weekend | `reviews_analytics` | Volume ulasan & proporsi sentimen per `day_type` |
+| A5 | Hubungan panjang teks ulasan terhadap skor dan kebermanfaatan | `reviews_analytics` | Rata-rata `Score` & `helpfulness_ratio` per kategori panjang |
+| A6 | Rasio kebermanfaatan ulasan berdasarkan kategori sentimen | `reviews_analytics` | Rata-rata `helpfulness_ratio` & `HelpfulnessDenominator` |
+| A7 | Pola musiman (*seasonality*) volume ulasan per kuartal | `reviews_analytics` | Total ulasan & rata-rata `Score` pada Q1–Q4 |
+| A8 | Sebaran aktivitas ulasan berdasarkan hari dalam seminggu | `reviews_analytics` | Total ulasan per hari (`Monday`–`Sunday`) |
+
+---
+
+## Tahap 8: Visualisasi Data dan Dashboard Interaktif
+
+Dashboard dibangun menggunakan **Google Looker Studio/Data Studio** yang terhubung langsung ke tabel analitik di **Google BigQuery** (`projekuasbigdata.amazon_food_reviews`).
+
+- **Tautan Dashboard:** [Dashboard Analisis Sentimen Amazon Fine Food Reviews (1999–2012)]( https://datastudio.google.com/reporting/4aac3ae3-3553-43d9-8248-47dab02bf81e)
+- **Detail Visualisasi:** [`docs/tahap-8-visualisasi-dashboard.md`](docs/tahap-8-visualisasi-dashboard.md)
+
+### Daftar Visualisasi (V1–V8)
+
+| Kode | Judul Visualisasi | Sumber Tabel | Jenis Grafik |
+| :--- | :--- | :--- | :--- |
+| V1 | Proporsi Kategori Sentimen | `reviews_analytics` | Donut Chart |
+| V2 | Tren Volume Ulasan & Rata-rata Skor (1999–2012) | `reviews_analytics` | Combo Chart |
+| V3 | Top 10 Produk dengan Ulasan Terbanyak | `agg_product_summary` | Table with Bars |
+| V4 | Distribusi Ulasan Weekday vs Weekend | `reviews_analytics` | Stacked Column Chart |
+| V5 | Rata-rata Skor & Helpfulness per Panjang Ulasan | `reviews_analytics` | Grouped Column Chart |
+| V6 | Rasio Kebermanfaatan Ulasan per Sentimen | `reviews_analytics` | Dual-Axis Column Chart |
+| V7 | Distribusi Volume Ulasan per Kuartal | `reviews_analytics` | Column Chart |
+| V8 | Sebaran Volume Ulasan per Hari | `reviews_analytics` | Column Chart |
+
+### Filter Interaktif
+- **Kategori Sentimen (`sentiment_category`):** Menyaring grafik berdasarkan kelas ulasan Positif, Negatif, atau Netral.
+- **Jenis Hari (`day_type`):** Membandingkan pola ulasan antara hari kerja (*Weekday*) dan akhir pekan (*Weekend*).
+- **Cross-Filtering:** Elemen pada grafik dapat diklik langsung untuk menyaring komponen visualisasi lainnya secara dinamis.
+
 ```text
 proyek-bigdata-amazon-reviews/
 ├── sql/
