@@ -13,9 +13,9 @@ Repository ini memuat seluruh dokumentasi, skrip pemrosesan data, dan *query* an
 # Tahap 1: Pertanyaan Analisis dan KPI 
 | No | Pertanyaan Analisis | KPI / Metrik | Jenis Analisis |
 | :--- | :--- | :--- | :--- |
-| **Q1** | Bagaimana pola pertumbuhan volume ulasan, distribusi tingkat kepuasan pelanggan (rating), serta tingkat konsentrasi ulasan pada produk dan pengguna selama periode 1999-2012?| Total volume ulasan setelah proses pembersihan data, pertumbuhan jumlah ulasan setiap tahun dalam tinjauan tahun ke tahun, rata-rata skor penilaian pelanggan pada skala 1 hingga 5, perbandingan proporsi ulasan yang positif (skor 4 sampai 5) dan negatif (skor 1 sampai 2), serta persentase kontribusi produk dan pengguna yang memiliki aktivitas ulasan tertinggi berdasarkan peringkat Top-N. | Deskriptif |
+| **Q1** | Bagaimana pola pertumbuhan volume ulasan, distribusi tingkat kepuasan pelanggan (rating), serta tingkat konsentrasi ulasan pada produk selama periode 1999-2012?| Total volume ulasan setelah proses pembersihan data, pertumbuhan jumlah ulasan setiap tahun dalam tinjauan tahun ke tahun, rata-rata skor penilaian pelanggan pada skala 1 hingga 5, perbandingan proporsi ulasan yang positif (skor 4 sampai 5) dan negatif (skor 1 sampai 2), serta persentase kontribusi produk yang memiliki aktivitas ulasan tertinggi berdasarkan peringkat Top-N. | Deskriptif |
 | **Q2** | FApa saja faktor yang mempengaruhi rendahnya skor kepuasan pelanggan (rating 1–2) dan tingginya tingkat kebermanfaatan ulasan, serta bagaimana penilaian tersebut dilihat dari panjang teks ulasan, waktu penulisan, dan tingkat helpfulness? | Rasio Kebermanfaatan (*HelpfulnessNumerator* / *HelpfulnessDenominator*), rata-rata panjang karakter dan jumlah kata dalam ulasan (*review length*) per kategori skor, perbedaan rata-rata penilaian antar segmen ulasan berdasarkan panjangnya, serta perbandingan skor pada produk yang memiliki volume ulasan tinggi. | Diagnostik |
-| **Q3** | Bagaimana dinamika pergeseran reputasi produk dari waktu ke waktu dan perilaku retensi pengulas berulang (*repeat reviewers*), serta karakteristik metadata ulasan apa yang membedakan ulasan berkualitas tinggi (*high-helpfulness*) dari ulasan biasa?| *Moving Average Rating* per periode waktu, tingkat retensi pengulas berulang (*Repeat Reviewer Rate*), indeks konsistensi skor produk (standar deviasi skor), serta proporsi klasifikasi ulasan dengan *Helpfulness Ratio* >= 75%% | Diagnostik dan Prediktif |
+| **Q3** | Bagaimana pola waktu aktivitas ulasan (hari kerja vs akhir pekan, hari dalam seminggu, dan kuartal), dinamika skor dari waktu ke waktu, serta perbedaan konsistensi rating antara produk populer dan kurang populer? KPI: Proporsi ulasan hari kerja vs akhir pekan, volume per hari dan per kuartal, pertumbuhan tahunan (YoY) dan moving average skor 3 tahun, serta rata-rata skor dan persentase positif per segmen popularitas produk. | Diagnostik dan Prediktif |
 
 # Struktur Tahapan Proyek
 - `docs/` : Dokumentasi identifikasi data dan perancangan skema
@@ -98,8 +98,8 @@ Tahap analisis dilakukan langsung pada lapisan analitik di **Google BigQuery** (
 | A4 | Perbandingan aktivitas dan sentimen Weekday vs Weekend | `reviews_analytics` | Volume ulasan & proporsi sentimen per `day_type` |
 | A5 | Hubungan panjang teks ulasan terhadap skor dan kebermanfaatan | `reviews_analytics` | Rata-rata `Score` & `helpfulness_ratio` per kategori panjang |
 | A6 | Rasio kebermanfaatan ulasan berdasarkan kategori sentimen | `reviews_analytics` | Rata-rata `helpfulness_ratio` & `HelpfulnessDenominator` |
-| A7 | Pola musiman (*seasonality*) volume ulasan per kuartal | `reviews_analytics` | Total ulasan & rata-rata `Score` pada Q1–Q4 |
-| A8 | Sebaran aktivitas ulasan berdasarkan hari dalam seminggu | `reviews_analytics` | Total ulasan per hari (`Monday`–`Sunday`) |
+| A7 | Pola musiman (*seasonality*) volume ulasan per kuartal | `agg_product_summary	` | Jumlah produk, total ulasan, rata-rata skor per segmen |
+| A8 | Sebaran aktivitas ulasan berdasarkan hari dalam seminggu | `reviews_analytics` | LAG(), AVG() OVER |
 
 ---
 
