@@ -107,21 +107,18 @@ Tahap analisis dilakukan langsung pada lapisan analitik di **Google BigQuery** (
 
 Dashboard dibangun menggunakan **Google Looker Studio/Data Studio** yang terhubung langsung ke tabel analitik di **Google BigQuery** (`projekuasbigdata.amazon_food_reviews`).
 
-- **Tautan Dashboard:** [Dashboard Analisis Sentimen Amazon Fine Food Reviews (1999–2012)]( https://datastudio.google.com/reporting/4aac3ae3-3553-43d9-8248-47dab02bf81e)
-- **Detail Visualisasi:** [`docs/tahap-8-visualisasi-dashboard.md`](docs/tahap-8-visualisasi-dashboard.md)
+- **Tautan Dashboard:** [Dashboard Analisis Sentimen Amazon Fine Food Reviews (1999–2012)](https://datastudio.google.com/u/0/reporting/4aac3ae3-3553-43d9-8248-47dab02bf81e/page/sksEG)
 
 # Daftar Visualisasi (V1–V8)
-
-| Kode | Judul Visualisasi | Sumber Tabel | Jenis Grafik |
-| :--- | :--- | :--- | :--- |
-| V1 | Proporsi Kategori Sentimen | `reviews_analytics` | Donut Chart |
-| V2 | Tren Volume Ulasan & Rata-rata Skor (1999–2012) | `reviews_analytics` | Combo Chart |
-| V3 | Top 10 Produk dengan Ulasan Terbanyak | `agg_product_summary` | Table with Bars |
-| V4 | Distribusi Ulasan Weekday vs Weekend | `reviews_analytics` | Stacked Column Chart |
-| V5 | Rata-rata Skor & Helpfulness per Panjang Ulasan | `reviews_analytics` | Grouped Column Chart |
-| V6 | Rasio Kebermanfaatan Ulasan per Sentimen | `reviews_analytics` | Dual-Axis Column Chart |
-| V7 | Distribusi Volume Ulasan per Kuartal | `reviews_analytics` | Column Chart |
-| V8 | Sebaran Volume Ulasan per Hari | `reviews_analytics` | Column Chart |
+Dashboard interaktif terdiri dari 8 visualisasi (V1–V8) yang terhubung langsung ke tabel BigQuery (`reviews_analytics`, `agg_monthly_trends`, dan `agg_product_summary`) serta dilengkapi filter global `sentiment_category` dan `day_type`:
+- **V1:** Distribusi Kategori Sentimen (Donut Chart — A1)
+- **V2:** Tren Volume Ulasan & Rata-rata Skor Tahunan (Combo Chart — A2)
+- **V3:** Top 10 Produk dengan Ulasan Terbanyak (Table with Bars — A3)
+- **V4:** Sebaran Aktivitas Ulasan Weekday vs Weekend (Stacked Column Chart — A4)
+- **V5:** Perbandingan Skor & Helpfulness Ratio Berdasarkan Panjang Ulasan (Grouped Column Chart — A5)
+- **V6:** Rasio Kebermanfaatan vs Rata-rata Total Suara per Sentimen (Dual-Axis Column Chart — A6)
+- **V7:** Perbandingan Volume & Rata-rata Skor Antar Segmen Popularitas Produk (Combo Chart — A7)
+- **V8:** Tren Volume Tahunan & Moving Average Skor 1999–2012 (Combo / Line Chart — A8)
 
 # Filter Interaktif
 - **Kategori Sentimen (`sentiment_category`):** Menyaring grafik berdasarkan kelas ulasan Positif, Negatif, atau Netral.
